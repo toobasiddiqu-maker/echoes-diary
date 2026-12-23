@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Echoes Diary — Your Personal Diary & Planner</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg:#f5efe4; --card:#fffdf7; --ink:#4a3f30; --muted:#9a8a74;
+    --accent:#b98a44; --accent2:#e8dcc3; --line:#e6dcc8; --soft:#faf5ea;
+  }
+  body.teal{ --bg:#e9f2ef; --card:#ffffff; --ink:#173f3a; --muted:#6f8f8a;
+    --accent:#0f766e; --accent2:#cfe6e0; --line:#d3e4df; --soft:#f2f8f6; }
+  body.pink{ --bg:#fbeef2; --card:#fffafc; --ink:#5b3542; --muted:#b08a96;
+    --accent:#c2577a; --accent2:#f3d3de; --line:#f0d7df; --soft:#fdf4f7; }
+  body.midnight{ --bg:#14161f; --card:#1e2130; --ink:#ece5d3; --muted:#9a937e;
+    --accent:#d4af5f; --accent2:#2c3049; --line:#333850; --soft:#232740; }
+  body{ font-family: Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--ink);
+    min-height:100vh; transition: background .4s, color .4s; }
+  .wrap{ max-width:520px; margin:0 auto; padding:20px 16px 110px; }
+  header{ text-align:center; padding:14px 0 6px; }
+  header .brand{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }
+  header h1{ font-size:30px; font-weight:normal; margin-top:4px; }
+  header .date{ color:var(--muted); font-size:15px; margin-top:2px; font-style:italic; }
+  .affirm{ background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:16px 18px; text-align:center; margin:16px 0; box-shadow:0 4px 18px rgba(0,0,0,.05); }
+  .affirm .small{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
+  .affirm p{ font-size:18px; font-style:italic; margin-top:6px; line-height:1.45; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:18px; margin:14px 0; box-shadow:0 4px 18px rgba(0,0,0,.05); }
+  .card h2{ font-size:16px; font-weight:normal; letter-spacing:1px; color:var(--accent);
+    text-transform:uppercase; margin-bottom:12px; }
+  .moods{ display:flex; justify-content:space-between; }
+  .mood{ font-size:30px; background:var(--soft); border:2px solid transparent; border-radius:50%;
+    width:56px; height:56px; cursor:pointer; transition:.2s; }
+  .mood.sel{ border-color:var(--accent); transform:scale(1.12); background:var(--accent2); }
+  textarea, input[type=text], input[type=password], input[type=email]{
+    width:100%; border:1px solid var(--line); border-radius:12px; background:var(--soft);
+    color:var(--ink); font-family:inherit; font-size:16px; padding:12px 14px; outline:none; }
+  textarea{ min-height:130px; resize:vertical; line-height:1.6;
+    background-image: repeating-linear-gradient(transparent, transparent 27px, var(--line) 28px);
+    line-height:28px; }
+  textarea:focus, input:focus{ border-color:var(--accent); }
+  .grat input{ margin-bottom:10px; }
+  .todo-add{ display:flex; gap:8px; }
+  .todo-add input{ flex:1; }
+  button.btn{ background:var(--accent); color:#fff; border:none; border-radius:12px;
+    padding:12px 20px; font-family:inherit; font-size:16px; cursor:pointer; }
+  button.btn:active{ opacity:.85; }
+  button.ghost{ background:var(--accent2); color:var(--ink); }
+  .todo{ display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid var(--line); font-size:16px; }
+  .todo:last-child{ border-bottom:none; }
+  .todo .box{ width:24px; height:24px; border:2px solid var(--accent); border-radius:7px;
+    flex:none; cursor:pointer; text-align:center; line-height:20px; color:#fff; font-size:15px; }
+  .todo.done .box{ background:var(--accent); }
+  .todo.done span{ text-decoration:line-through; color:var(--muted); }
+  .todo .del{ margin-left:auto; color:var(--muted); cursor:pointer; font-size:18px; padding:0 4px; }
+  .savebar{ text-align:center; margin:18px 0 4px; }
+  .savebar .btn{ width:100%; padding:16px; font-size:18px; border-radius:16px; }
+  .saved-msg{ color:var(--accent); font-style:italic; margin-top:10px; min-height:20px; }
+  nav{ position:fixed; bottom:0; left:0; right:0; background:var(--card);
+    border-top:1px solid var(--line); display:flex; justify-content:space-around;
+    padding:10px 4px calc(10px + env(safe-area-inset-bottom)); z-index:10; }
+  nav button{ background:none; border:none; font-family:inherit; color:var(--muted);
+    font-size:12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 10px; }
+  nav button .ic{ font-size:22px; }
+  nav button.on{ color:var(--accent); font-weight:bold; }
+  .page{ display:none; } .page.on{ display:block; }
+  .entry{ background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:14px 16px; margin:10px 0; cursor:pointer; }
+  .entry .d{ color:var(--accent); font-size:14px; letter-spacing:1px; }
+  .entry .t{ margin-top:5px; font-size:16px; line-height:1.5;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .empty{ text-align:center; color:var(--muted); font-style:italic; padding:34px 10px; line-height:1.6; }
+  .themes{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .theme{ border-radius:16px; padding:20px 14px; text-align:center; cursor:pointer;
+    border:2px solid transparent; font-size:16px; }
+  .theme.sel{ border-color:var(--accent); }
+  .lockwrap{ text-align:center; padding:10px 0; }
+  .lockwrap .big{ font-size:52px; }
+  .lockwrap p{ color:var(--muted); margin:12px 0 18px; line-height:1.6; }
+  .pin{ text-align:center; font-size:26px; letter-spacing:12px; max-width:220px; margin:0 auto 14px; display:block; }
+  .note-item{ background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:14px; margin:10px 0; }
+  .note-item .nt{ font-size:17px; margin-bottom:4px; }
+  .note-item .nb{ color:var(--muted); font-size:15px; line-height:1.5; white-space:pre-wrap; }
+  .row{ display:flex; gap:10px; } .row .btn{ flex:1; }
+  .setup{ text-align:center; padding-top:60px; }
+  .setup .big{ font-size:56px; }
+  .setup h1{ font-weight:normal; font-size:32px; margin:14px 0 8px; }
+  .setup p{ color:var(--muted); line-height:1.6; margin-bottom:24px; }
+  .setup input{ text-align:center; font-size:18px; margin-bottom:14px; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <!-- AUTH -->
+  <div id="auth" class="setup hidden">
+    <div class="big">🌿</div>
+    <h1>Echoes Diary</h1>
+    <p>Your personal diary &amp; planner.<br>Log in, or create your free account.</p>
+    <input type="email" id="authEmail" placeholder="Email address" autocomplete="email">
+    <input type="password" id="authPass" placeholder="Password" autocomplete="current-password">
+    <button class="btn" style="width:100%;padding:16px;font-size:18px;margin-bottom:10px" onclick="doLogin()">Log In</button>
+    <button class="btn ghost" style="width:100%;padding:16px;font-size:18px" onclick="doSignup()">Create Free Account</button>
+    <div class="saved-msg" id="authMsg" style="margin-top:14px"></div>
+  </div>
+
+  <!-- SETUP -->
+  <div id="setup" class="setup hidden">
+    <div class="big">🌿</div>
+    <h1>Echoes Diary</h1>
+    <p>Your personal diary &amp; planner.<br>Write your name to begin.</p>
+    <input type="text" id="setupName" placeholder="Your name">
+    <button class="btn" style="width:100%;padding:16px;font-size:18px" onclick="startApp()">Begin My Diary ✨</button>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main" class="hidden">
+    <header>
+      <div class="brand">Echoes of Gratitude</div>
+      <h1 id="hello">My Diary</h1>
+      <div class="date" id="todayLine"></div>
+    </header>
+
+    <!-- TODAY -->
+    <section class="page on" id="page-today">
+      <div class="affirm">
+        <div class="small">Today's Affirmation</div>
+        <p id="affirmText"></p>
+      </div>
+
+      <div class="card">
+        <h2>How do you feel today?</h2>
+        <div class="moods" id="moods"></div>
+      </div>
+
+      <div class="card grat">
+        <h2>Three things I'm grateful for</h2>
+        <input type="text" id="g1" placeholder="1. I am grateful for...">
+        <input type="text" id="g2" placeholder="2. I am grateful for...">
+        <input type="text" id="g3" placeholder="3. I am grateful for..." style="margin-bottom:0">
+      </div>
+
+      <div class="card">
+        <h2>Dear Diary</h2>
+        <textarea id="diaryText" placeholder="Write about your day..."></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Today's Plan</h2>
+        <div id="todoList"></div>
+        <div class="todo-add" style="margin-top:12px">
+          <input type="text" id="todoInput" placeholder="Add a task...">
+          <button class="btn" onclick="addTodo()">Add</button>
+        </div>
+      </div>
+
+            <div class="card">
+        <h2>Daily Habits</h2>
+        <div id="habitList"></div>
+        <div class="todo-add" style="margin-top:12px">
+          <input type="text" id="habitInput" placeholder="Add a habit (e.g. Drink water)">
+          <button class="btn" onclick="addHabit()">Add</button>
+        </div>
+      </div>
+
+      <div class="savebar">
+        <button class="btn" onclick="saveToday()">Save Today's Page 💛</button>
+        <div class="saved-msg" id="savedMsg"></div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="page" id="page-history">
+      <div class="card"><h2>My Past Pages</h2><div id="historyList"></div></div>
+      <div class="card hidden" id="historyView">
+        <h2 id="hvDate"></h2>
+        <div id="hvBody" style="line-height:1.7;font-size:16px;white-space:pre-wrap"></div>
+        <button class="btn ghost" style="margin-top:14px" onclick="document.getElementById('historyView').classList.add('hidden')">Close</button>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="page" id="page-notes">
+      <div class="card">
+        <h2>New Note</h2>
+        <input type="text" id="noteTitle" placeholder="Title" style="margin-bottom:10px">
+        <textarea id="noteBody" placeholder="Write your note..." style="min-height:90px"></textarea>
+        <button class="btn" style="width:100%;margin-top:12px" onclick="addNote()">Save Note</button>
+      </div>
+      <div class="card"><h2>My Notes</h2><div id="notesList"></div></div>
+    </section>
+
+    <!-- SECRET -->
+    <section class="page" id="page-secret">
+      <div class="card">
+        <div class="lockwrap" id="lockScreen">
+          <div class="big">🔒</div>
+          <h2 style="margin-top:8px">Secret Pages</h2>
+          <p id="lockText">These pages are only for you.<br>Set a 4-digit PIN to protect them.</p>
+          <input type="password" inputmode="numeric" maxlength="4" class="pin" id="pinInput" placeholder="••••">
+          <button class="btn" id="pinBtn" onclick="pinAction()">Set PIN</button>
+          <div class="saved-msg" id="pinMsg"></div>
+        </div>
+        <div id="secretArea" class="hidden">
+          <h2>🔓 Secret Pages</h2>
+          <textarea id="secretText" placeholder="Write what only you should read..." style="min-height:150px"></textarea>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" onclick="saveSecret()">Save Secret</button>
+            <button class="btn ghost" onclick="lockSecret()">Lock 🔒</button>
+          </div>
+          <div class="saved-msg" id="secretMsg" style="text-align:center"></div>
+        </div>
+      </div>
+    </section>
+
+        <!-- MORE -->
+    <section class="page" id="page-more">
+      <div class="card grat">
+        <h2>About Me &amp; My Favourites</h2>
+        <input type="text" id="favFood" placeholder="Favourite food">
+        <input type="text" id="favSong" placeholder="Favourite song">
+        <input type="text" id="favPlace" placeholder="Favourite place">
+        <input type="text" id="favDream" placeholder="My biggest dream" style="margin-bottom:0">
+        <button class="btn" style="width:100%;margin-top:12px" onclick="saveFavs()">Save Favourites</button>
+        <div class="saved-msg" id="favMsg" style="text-align:center"></div>
+      </div>
+      <div class="card">
+        <h2>My Goals</h2>
+        <div id="goalList"></div>
+        <div class="todo-add" style="margin-top:12px">
+          <input type="text" id="goalInput" placeholder="Add a goal for 2027...">
+          <button class="btn" onclick="addGoal()">Add</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Letter to My Future Self</h2>
+        <p style="color:var(--muted);line-height:1.6;margin-bottom:12px">Write a letter today. Choose the date it should open — the app will keep it sealed until then. 💌</p>
+        <div id="letterArea">
+          <textarea id="letterText" placeholder="Dear future me..."></textarea>
+          <input type="date" id="letterDate" style="width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px;margin:12px 0">
+          <button class="btn" style="width:100%" onclick="sealLetter()">Seal My Letter 💌</button>
+        </div>
+        <div id="letterSealed" class="hidden" style="text-align:center;padding:10px 0">
+          <div style="font-size:44px">💌</div>
+          <p id="letterInfo" style="color:var(--muted);line-height:1.6;margin:10px 0"></p>
+          <div id="letterOpen"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEMES -->
+    <section class="page" id="page-themes">
+      <div class="card">
+        <h2>Choose Your Theme</h2>
+        <div class="themes">
+          <div class="theme" data-t="" style="background:#f5efe4;color:#4a3f30" onclick="setTheme('')">🌿<br>Echoes Beige</div>
+          <div class="theme" data-t="teal" style="background:#e9f2ef;color:#173f3a" onclick="setTheme('teal')">🍃<br>Teal Calm</div>
+          <div class="theme" data-t="pink" style="background:#fbeef2;color:#5b3542" onclick="setTheme('pink')">🌸<br>Blush Pink</div>
+          <div class="theme" data-t="midnight" style="background:#14161f;color:#ece5d3" onclick="setTheme('midnight')">🌙<br>Midnight Gold</div>
+        </div>
+        <p style="color:var(--muted);text-align:center;margin-top:16px;font-style:italic;line-height:1.6">
+          Your diary is saved safely to your account.<br>
+          Premium adds photo diary, PDF export and more.<br><span id="acctLine"></span><br><br><button class="btn ghost" onclick="doLogout()">Log Out</button>
+        </p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<nav id="nav" class="hidden">
+  <button class="on" data-p="today" onclick="show('today',this)"><span class="ic">📖</span>Today</button>
+  <button data-p="history" onclick="show('history',this)"><span class="ic">🗓️</span>Pages</button>
+  <button data-p="notes" onclick="show('notes',this)"><span class="ic">📝</span>Notes</button>
+  <button data-p="secret" onclick="show('secret',this)"><span class="ic">🔒</span>Secret</button>
+  <button data-p="more" onclick="show('more',this)"><span class="ic">✨</span>More</button>
+  <button data-p="themes" onclick="show('themes',this)"><span class="ic">🎨</span>Theme</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('echoesDiary_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem('echoesDiary_'+k, JSON.stringify(v)); if(typeof scheduleCloudSave==='function') scheduleCloudSave(); }
+};
+const AFFIRMATIONS = [
+  "I am grateful for this new day and all it brings. ✨",
+  "Abundance flows to me in expected and unexpected ways. 888",
+  "I am calm, I am capable, I am enough. 🌿",
+  "Today I choose peace over worry. 💛",
+  "Good things are coming my way. I can feel it. 555",
+  "My heart is full of gratitude, and life gives me more to be grateful for.",
+  "I rise with gratitude and shine with purpose. ☀️"
+];
+const MOODS = ['😞','😐','🙂','😊','🤩'];
+let mood = '';
+const todayKey = new Date().toISOString().slice(0,10);
+
+const SUPABASE_URL = 'https://yrcrvtibywuqyiqrbjb.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_qDGHNt_CiOuGo2dxaeR2pw_s1BmzmSB';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null;
+let cloudTimer = null;
+const SYNC_KEYS = ['name','theme','days','notes','secret','pin','favs','goals','habits','letter'];
+
+async function init(){
+  setTheme(store.get('theme',''), true);
+  const { data } = await sb.auth.getSession();
+  if(data.session){ currentUser = data.session.user; await loadCloud(); enterApp(); }
+  else { $('auth').classList.remove('hidden'); }
+}
+function enterApp(){
+  $('auth').classList.add('hidden');
+  const name = store.get('name','');
+  if(!name){ $('setup').classList.remove('hidden'); return; }
+  openMain(name);
+}
+async function doSignup(){
+  const email=$('authEmail').value.trim(), pass=$('authPass').value;
+  if(!email || pass.length<6){ $('authMsg').textContent='Please enter your email and a password of at least 6 characters.'; return; }
+  $('authMsg').textContent='Creating your account...';
+  const { data, error } = await sb.auth.signUp({ email, password: pass });
+  if(error){ $('authMsg').textContent=error.message; return; }
+  if(data.session){ currentUser=data.user; await loadCloud(); enterApp(); }
+  else $('authMsg').textContent='Account created ✓ Please check your email to confirm, then log in.';
+}
+async function doLogin(){
+  const email=$('authEmail').value.trim(), pass=$('authPass').value;
+  if(!email || !pass){ $('authMsg').textContent='Please enter your email and password.'; return; }
+  $('authMsg').textContent='Logging in...';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if(error){ $('authMsg').textContent=error.message; return; }
+  currentUser=data.user; await loadCloud(); enterApp();
+}
+async function doLogout(){
+  await saveCloudNow();
+  await sb.auth.signOut();
+  SYNC_KEYS.forEach(k=>localStorage.removeItem('echoesDiary_'+k));
+  Object.keys(localStorage).filter(k=>k.startsWith('echoesDiary_todos_')||k.startsWith('echoesDiary_habitsDone_'))
+    .forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
+function collectState(){
+  const state={};
+  SYNC_KEYS.forEach(k=>{ const v=store.get(k,null); if(v!==null) state[k]=v; });
+  Object.keys(localStorage).forEach(k=>{
+    if(k.startsWith('echoesDiary_todos_')||k.startsWith('echoesDiary_habitsDone_'))
+      state[k.replace('echoesDiary_','')]=JSON.parse(localStorage.getItem(k));
+  });
+  return state;
+}
+async function loadCloud(){
+  if(!currentUser) return;
+  const { data, error } = await sb.from('diary_data')
+    .select('data').eq('user_id', currentUser.id).maybeSingle();
+  if(error){ console.warn(error); return; }
+  if(data && data.data){
+    Object.entries(data.data).forEach(([k,v])=>store.set(k,v));
+  }
+}
+async function saveCloudNow(){
+  if(!currentUser) return;
+  const { error } = await sb.from('diary_data').upsert({
+    user_id: currentUser.id, data: collectState(), updated_at: new Date().toISOString()
+  });
+  if(error) console.warn(error);
+}
+function scheduleCloudSave(){
+  if(!currentUser) return;
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(saveCloudNow, 1200);
+}
+function startApp(){
+  const name = $('setupName').value.trim() || 'Friend';
+  store.set('name', name);
+  $('setup').classList.add('hidden');
+  openMain(name);
+}
+function openMain(name){
+  $('main').classList.remove('hidden');
+  $('nav').classList.remove('hidden');
+  $('hello').textContent = name + "'s Diary";
+  if(currentUser && $('acctLine')) $('acctLine').textContent = 'Signed in as ' + currentUser.email;
+  $('todayLine').textContent = new Date().toLocaleDateString('en-GB',
+    { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  const dayNum = Math.floor(Date.now()/86400000);
+  $('affirmText').textContent = AFFIRMATIONS[dayNum % AFFIRMATIONS.length];
+  buildMoods(); loadToday(); renderHistory(); renderNotes(); refreshLock(); renderHabits(); loadFavs(); renderGoals(); renderLetter();
+}
+function show(p, btn){
+  document.querySelectorAll('.page').forEach(s => s.classList.remove('on'));
+  $('page-'+p).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  window.scrollTo(0,0);
+  if(p==='history') renderHistory();
+}
+function buildMoods(){
+  $('moods').innerHTML = MOODS.map(m =>
+    `<button class="mood" data-m="${m}" onclick="pickMood('${m}')">${m}</button>`).join('');
+}
+function pickMood(m){
+  mood = m;
+  document.querySelectorAll('.mood').forEach(b => b.classList.toggle('sel', b.dataset.m === m));
+}
+function loadToday(){
+  const days = store.get('days', {});
+  const d = days[todayKey];
+  if(d){
+    pickMood(d.mood || '');
+    $('g1').value = d.g[0]||''; $('g2').value = d.g[1]||''; $('g3').value = d.g[2]||'';
+    $('diaryText').value = d.text || '';
+    store.set('todos_'+todayKey, d.todos || []);
+  }
+  renderTodos();
+}
+function saveToday(){
+  const days = store.get('days', {});
+  days[todayKey] = {
+    mood, text: $('diaryText').value,
+    g: [$('g1').value, $('g2').value, $('g3').value],
+    todos: store.get('todos_'+todayKey, [])
+  };
+  store.set('days', days);
+  $('savedMsg').textContent = 'Saved ✓ Come back tomorrow — this page will be waiting for you.';
+  setTimeout(()=> $('savedMsg').textContent='', 3500);
+}
+function renderTodos(){
+  const todos = store.get('todos_'+todayKey, []);
+  $('todoList').innerHTML = todos.length ? todos.map((t,i) =>
+    `<div class="todo ${t.done?'done':''}">
+       <div class="box" onclick="toggleTodo(${i})">${t.done?'✓':''}</div>
+       <span>${escapeHtml(t.text)}</span>
+       <div class="del" onclick="delTodo(${i})">×</div>
+     </div>`).join('')
+    : '<div class="empty" style="padding:14px">No tasks yet. Add your first one below.</div>';
+}
+function addTodo(){
+  const v = $('todoInput').value.trim(); if(!v) return;
+  const todos = store.get('todos_'+todayKey, []);
+  todos.push({ text:v, done:false });
+  store.set('todos_'+todayKey, todos);
+  $('todoInput').value = ''; renderTodos();
+}
+function toggleTodo(i){
+  const todos = store.get('todos_'+todayKey, []);
+  todos[i].done = !todos[i].done;
+  store.set('todos_'+todayKey, todos); renderTodos();
+}
+function delTodo(i){
+  const todos = store.get('todos_'+todayKey, []);
+  todos.splice(i,1);
+  store.set('todos_'+todayKey, todos); renderTodos();
+}
+function renderHistory(){
+  const days = store.get('days', {});
+  const keys = Object.keys(days).sort().reverse();
+  $('historyList').innerHTML = keys.length ? keys.map(k => {
+    const d = days[k];
+    const label = new Date(k+'T12:00').toLocaleDateString('en-GB',
+      { weekday:'short', day:'numeric', month:'long', year:'numeric' });
+    return `<div class="entry" onclick="viewDay('${k}')">
+      <div class="d">${d.mood||'📖'} ${label}${k===todayKey?' · Today':''}</div>
+      <div class="t">${escapeHtml(d.text || d.g.filter(Boolean).join(' · ') || '(no writing)')}</div>
+    </div>`;
+  }).join('')
+  : '<div class="empty">No pages saved yet.<br>Write on the Today page and tap Save —<br>your page will live here forever. 🌿</div>';
+}
+function viewDay(k){
+  const d = store.get('days', {})[k]; if(!d) return;
+  $('hvDate').textContent = (d.mood||'') + ' ' + new Date(k+'T12:00')
+    .toLocaleDateString('en-GB',{ weekday:'long', day:'numeric', month:'long' });
+  let body = '';
+  const g = d.g.filter(Boolean);
+  if(g.length) body += 'Grateful for:\n' + g.map(x=>'• '+x).join('\n') + '\n\n';
+  body += d.text || '';
+  $('hvBody').textContent = body || '(empty page)';
+  $('historyView').classList.remove('hidden');
+  $('historyView').scrollIntoView({ behavior:'smooth' });
+}
+function renderNotes(){
+  const notes = store.get('notes', []);
+  $('notesList').innerHTML = notes.length ? notes.map((n,i) =>
+    `<div class="note-item">
+       <div class="nt">${escapeHtml(n.title || 'Note')}</div>
+       <div class="nb">${escapeHtml(n.body)}</div>
+       <div style="text-align:right"><span class="del" style="color:var(--muted);cursor:pointer" onclick="delNote(${i})">delete ×</span></div>
+     </div>`).join('')
+    : '<div class="empty">No notes yet.</div>';
+}
+function addNote(){
+  const title = $('noteTitle').value.trim(), body = $('noteBody').value.trim();
+  if(!title && !body) return;
+  const notes = store.get('notes', []);
+  notes.unshift({ title, body });
+  store.set('notes', notes);
+  $('noteTitle').value=''; $('noteBody').value='';
+  renderNotes();
+}
+function delNote(i){
+  const notes = store.get('notes', []);
+  notes.splice(i,1); store.set('notes', notes); renderNotes();
+}
+/* Secret PIN */
+function refreshLock(){
+  const pin = store.get('pin','');
+  $('lockText').innerHTML = pin
+    ? 'These pages are only for you.<br>Enter your PIN to open.'
+    : 'These pages are only for you.<br>Set a 4-digit PIN to protect them.';
+  $('pinBtn').textContent = pin ? 'Open 🔓' : 'Set PIN';
+}
+function pinAction(){
+  const v = $('pinInput').value.trim();
+  const pin = store.get('pin','');
+  if(v.length !== 4){ $('pinMsg').textContent = 'Your PIN must be 4 numbers.'; return; }
+  if(!pin){
+    store.set('pin', v);
+    $('pinMsg').textContent = 'PIN set ✓ Remember it — it protects your secret pages.';
+    openSecret();
+  } else if(v === pin){
+    openSecret();
+  } else {
+    $('pinMsg').textContent = 'Wrong PIN. Please try again.';
+  }
+  $('pinInput').value = '';
+}
+function openSecret(){
+  $('lockScreen').classList.add('hidden');
+  $('secretArea').classList.remove('hidden');
+  $('secretText').value = store.get('secret','');
+  $('pinMsg').textContent = '';
+}
+function saveSecret(){
+  store.set('secret', $('secretText').value);
+  $('secretMsg').textContent = 'Secret saved ✓ Only you can read this.';
+  setTimeout(()=> $('secretMsg').textContent='', 3000);
+}
+function lockSecret(){
+  $('secretArea').classList.add('hidden');
+  $('lockScreen').classList.remove('hidden');
+  refreshLock();
+}
+function setTheme(t, silent){
+  document.body.className = t;
+  store.set('theme', t);
+  document.querySelectorAll('.theme').forEach(el =>
+    el.classList.toggle('sel', el.dataset.t === t));
+}
+
+/* Habits */
+function renderHabits(){
+  const habits = store.get('habits', ['Drink water','10-minute walk','Read something good']);
+  const done = store.get('habitsDone_'+todayKey, []);
+  $('habitList').innerHTML = habits.map((h,i) =>
+    `<div class="todo ${done.includes(i)?'done':''}">
+       <div class="box" onclick="toggleHabit(${i})">${done.includes(i)?'✓':''}</div>
+       <span>${escapeHtml(h)}</span>
+       <div class="del" onclick="delHabit(${i})">×</div>
+     </div>`).join('');
+}
+function addHabit(){
+  const v=$('habitInput').value.trim(); if(!v) return;
+  const habits=store.get('habits',['Drink water','10-minute walk','Read something good']);
+  habits.push(v); store.set('habits',habits); $('habitInput').value=''; renderHabits();
+}
+function toggleHabit(i){
+  let done=store.get('habitsDone_'+todayKey,[]);
+  done = done.includes(i) ? done.filter(x=>x!==i) : [...done,i];
+  store.set('habitsDone_'+todayKey,done); renderHabits();
+}
+function delHabit(i){
+  const habits=store.get('habits',['Drink water','10-minute walk','Read something good']);
+  habits.splice(i,1); store.set('habits',habits); renderHabits();
+}
+/* Favourites */
+function loadFavs(){
+  const f=store.get('favs',{});
+  $('favFood').value=f.food||''; $('favSong').value=f.song||'';
+  $('favPlace').value=f.place||''; $('favDream').value=f.dream||'';
+}
+function saveFavs(){
+  store.set('favs',{food:$('favFood').value,song:$('favSong').value,
+    place:$('favPlace').value,dream:$('favDream').value});
+  $('favMsg').textContent='Saved ✓ A little page about you.';
+  setTimeout(()=>$('favMsg').textContent='',3000);
+}
+/* Goals */
+function renderGoals(){
+  const goals=store.get('goals',[]);
+  $('goalList').innerHTML = goals.length ? goals.map((g,i)=>
+    `<div class="todo ${g.done?'done':''}">
+       <div class="box" onclick="toggleGoal(${i})">${g.done?'✓':''}</div>
+       <span>🎯 ${escapeHtml(g.text)}</span>
+       <div class="del" onclick="delGoal(${i})">×</div>
+     </div>`).join('')
+    : '<div class="empty" style="padding:14px">No goals yet. Dream a little — add your first goal.</div>';
+}
+function addGoal(){
+  const v=$('goalInput').value.trim(); if(!v) return;
+  const goals=store.get('goals',[]); goals.push({text:v,done:false});
+  store.set('goals',goals); $('goalInput').value=''; renderGoals();
+}
+function toggleGoal(i){
+  const goals=store.get('goals',[]); goals[i].done=!goals[i].done;
+  store.set('goals',goals); renderGoals();
+}
+function delGoal(i){
+  const goals=store.get('goals',[]); goals.splice(i,1);
+  store.set('goals',goals); renderGoals();
+}
+/* Letter to Future Self */
+function sealLetter(){
+  const text=$('letterText').value.trim(), date=$('letterDate').value;
+  if(!text || !date){ alert('Please write your letter and choose an opening date.'); return; }
+  store.set('letter',{text,date}); renderLetter();
+}
+function renderLetter(){
+  const l=store.get('letter',null);
+  if(!l) return;
+  $('letterArea').classList.add('hidden');
+  $('letterSealed').classList.remove('hidden');
+  const openDate=new Date(l.date+'T12:00');
+  if(new Date() >= openDate){
+    $('letterInfo').textContent='Your letter is ready to open 💌';
+    $('letterOpen').innerHTML='<div class="note-item" style="text-align:left"><div class="nb">'
+      +escapeHtml(l.text)+'</div></div>'
+      +'<button class="btn ghost" onclick="newLetter()">Write a New Letter</button>';
+  } else {
+    $('letterInfo').innerHTML='Sealed with love.<br>It will open on <b>'
+      +openDate.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</b>.';
+    $('letterOpen').innerHTML='';
+  }
+}
+function newLetter(){
+  store.set('letter',null);
+  $('letterSealed').classList.add('hidden');
+  $('letterArea').classList.remove('hidden');
+  $('letterText').value=''; $('letterDate').value='';
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+$('todoInput') && $('todoInput').addEventListener('keydown', e => { if(e.key==='Enter') addTodo(); });
+init();
+</script>
+</body>
+</html>
