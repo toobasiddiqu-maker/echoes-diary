@@ -275,6 +275,21 @@
   </div>
 </div>
 
+
+  <!-- PREMIUM UPSELL -->
+  <div id="upsell" class="hidden" style="position:fixed;inset:0;background:rgba(40,32,22,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px">
+    <div style="background:var(--card);border-radius:22px;padding:28px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25)">
+      <img src="logo.png" alt="Echoes of Gratitude" style="width:130px;border-radius:14px">
+      <h2 style="font-weight:normal;font-size:26px;margin:14px 0 8px">Echoes Diary Premium</h2>
+      <p style="color:var(--muted);line-height:1.65;font-size:16px">Secret PIN pages, all 4 themes,<br>Letter to Future Self, Favourites &amp; Goals.</p>
+      <p style="font-size:22px;margin:14px 0 4px"><b>$4.99</b> <span style="color:var(--muted);font-size:15px">one payment, yours to keep</span></p>
+      <p style="color:var(--muted);font-size:14px;line-height:1.6">Buy with the same email as your app account.<br>We activate Premium within 24 hours — no codes.</p>
+      <a href="https://echoesofgratitude.gumroad.com/l/fsdyc" target="_blank" rel="noopener"
+         style="display:block;background:var(--accent);color:#fff;text-decoration:none;border-radius:14px;padding:16px;font-size:18px;margin:18px 0 10px">Get Premium 🌸</a>
+      <button class="btn ghost" style="width:100%" onclick="hideUpsell()">Maybe later</button>
+    </div>
+  </div>
+
 <nav id="nav" class="hidden">
   <button class="on" data-p="today" onclick="show('today',this)"><span class="ic">📖</span>Today</button>
   <button data-p="history" onclick="show('history',this)"><span class="ic">🗓️</span>Pages</button>
@@ -307,6 +322,7 @@ const SUPABASE_URL = 'https://yrcrvvtibywuqyiqrbjb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_qDGHNt_CiOuGo2dxaeR2pw_s1BmzmSB';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser = null;
+let isPremium = false;
 let cloudTimer = null;
 const SYNC_KEYS = ['name','theme','days','notes','secret','pin','favs','goals','habits','letter'];
 
@@ -356,8 +372,19 @@ function collectState(){
   });
   return state;
 }
+async function checkPremium(){
+  if(!currentUser) return;
+  const { data } = await sb.from('premium_users')
+    .select('user_id').eq('user_id', currentUser.id).maybeSingle();
+  isPremium = !!data;
+  if($('acctLine')) $('acctLine').textContent =
+    'Signed in as ' + currentUser.email + (isPremium ? ' · Premium 🌸' : ' · Free');
+}
+function showUpsell(){ $('upsell').classList.remove('hidden'); $('upsell').style.display='flex'; }
+function hideUpsell(){ $('upsell').classList.add('hidden'); $('upsell').style.display='none'; }
 async function loadCloud(){
   if(!currentUser) return;
+  checkPremium();
   const { data, error } = await sb.from('diary_data')
     .select('data').eq('user_id', currentUser.id).maybeSingle();
   if(error){ console.warn(error); return; }
@@ -395,6 +422,7 @@ function openMain(name){
   buildMoods(); loadToday(); renderHistory(); renderNotes(); refreshLock(); renderHabits(); loadFavs(); renderGoals(); renderLetter();
 }
 function show(p, btn){
+  if((p==='secret' || p==='more') && !isPremium){ showUpsell(); return; }
   document.querySelectorAll('.page').forEach(s => s.classList.remove('on'));
   $('page-'+p).classList.add('on');
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
@@ -548,6 +576,8 @@ function lockSecret(){
   refreshLock();
 }
 function setTheme(t, silent){
+  if(t && !isPremium && !silent){ showUpsell(); return; }
+  if(t && !isPremium && silent) t='';
   document.body.className = t;
   store.set('theme', t);
   document.querySelectorAll('.theme').forEach(el =>
