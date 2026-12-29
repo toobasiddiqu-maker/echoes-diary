@@ -305,7 +305,7 @@
         </div>
         <p style="color:var(--muted);text-align:center;margin-top:16px;font-style:italic;line-height:1.6">
           Your diary is saved safely to your account.<br>
-          Premium adds photo diary, PDF export and more.<br><span id="acctLine"></span><br><br><button class="btn ghost" onclick="doLogout()">Log Out</button>
+          Premium adds photo diary, PDF export and more.<br><span id="acctLine"></span><br><br><button class="btn ghost" onclick="refreshPremium(this)">Refresh Premium Status 🌸</button><br><br><button class="btn ghost" onclick="doLogout()">Log Out</button>
         </p>
       </div>
     </section>
@@ -357,7 +357,7 @@ const todayKey = new Date().toISOString().slice(0,10);
 
 const SUPABASE_URL = 'https://yrcrvvtibywuqyiqrbjb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_qDGHNt_CiOuGo2dxaeR2pw_s1BmzmSB';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{ persistSession:true, autoRefreshToken:true, storage: window.localStorage } });
 let currentUser = null;
 let isPremium = false;
 let cloudTimer = null;
@@ -371,7 +371,11 @@ async function init(){
 }
 function enterApp(){
   $('auth').classList.add('hidden');
-  const name = store.get('name','');
+  let name = store.get('name','');
+  if(!name && currentUser){
+    name = (currentUser.email||'Friend').split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g, c=>c.toUpperCase());
+    store.set('name', name); saveCloudNow();
+  }
   if(!name){ $('setup').classList.remove('hidden'); return; }
   openMain(name);
 }
@@ -406,7 +410,7 @@ async function doLogin(){
 async function doLogout(){
   await saveCloudNow();
   await sb.auth.signOut();
-  SYNC_KEYS.forEach(k=>localStorage.removeItem('echoesDiary_'+k));
+  SYNC_KEYS.filter(k=>k!=='name'&&k!=='theme').forEach(k=>localStorage.removeItem('echoesDiary_'+k));
   Object.keys(localStorage).filter(k=>k.startsWith('echoesDiary_todos_')||k.startsWith('echoesDiary_habitsDone_'))
     .forEach(k=>localStorage.removeItem(k));
   location.reload();
@@ -427,6 +431,11 @@ async function checkPremium(){
   isPremium = !!data;
   if($('acctLine')) $('acctLine').textContent =
     'Signed in as ' + currentUser.email + (isPremium ? ' · Premium 🌸' : ' · Free');
+}
+async function refreshPremium(btn){
+  if(btn) btn.textContent='Checking...';
+  await checkPremium(); renderMoodChart();
+  if(btn) btn.textContent = isPremium ? 'Premium Active 🌸' : 'Still Free — tap to check again';
 }
 function showUpsell(){ $('upsell').classList.remove('hidden'); $('upsell').style.display='flex'; }
 function hideUpsell(){ $('upsell').classList.add('hidden'); $('upsell').style.display='none'; }
@@ -455,6 +464,7 @@ function scheduleCloudSave(){
 function startApp(){
   const name = $('setupName').value.trim() || 'Friend';
   store.set('name', name);
+  saveCloudNow();
   $('setup').classList.add('hidden');
   openMain(name);
 }
