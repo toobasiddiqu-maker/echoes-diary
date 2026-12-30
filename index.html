@@ -21,20 +21,20 @@
     --accent:#c2577a; --accent2:#f3d3de; --line:#f0d7df; --soft:#fdf4f7; }
   body.midnight{ --bg:#14161f; --card:#1e2130; --ink:#ece5d3; --muted:#9a937e;
     --accent:#d4af5f; --accent2:#2c3049; --line:#333850; --soft:#232740; }
-  body{ font-family: -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:linear-gradient(180deg,#f3ecfb 0%,var(--bg) 340px); color:var(--ink);
+  body{ font-family: Georgia,'Playfair Display','Times New Roman',serif; background:linear-gradient(180deg,#f3ecfb 0%,var(--bg) 340px); color:var(--ink);
     min-height:100vh; transition: background .4s, color .4s; }
   .wrap{ max-width:520px; margin:0 auto; padding:20px 16px 110px; }
   header{ text-align:center; padding:14px 0 6px; }
   header .brand{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }
-  header h1{ font-family:Georgia,'Playfair Display',serif; font-size:34px; font-weight:normal; margin-top:4px; color:#3b2a1a; }
+  header h1{ font-family:Georgia,'Playfair Display',serif; font-size:36px;line-height:1.2; font-weight:normal; margin-top:4px; color:#3b2a1a; }
   header .date{ color:var(--muted); font-size:15px; margin-top:2px; font-style:italic; }
   .affirm{ background:linear-gradient(135deg,#f1e9fb,#fdf3df); border:1px solid var(--line); border-radius:24px;
     padding:16px 18px; text-align:center; margin:16px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
   .affirm .small{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
   .affirm p{ font-family:Georgia,serif; font-size:21px; font-style:italic; margin-top:6px; line-height:1.45; color:#3b2a1a; }
   .card{ background:var(--card); border:1px solid var(--line); border-radius:24px;
-    padding:18px; margin:14px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
-  .card h2{ font-family:Georgia,'Playfair Display',serif; font-size:23px; font-weight:normal; letter-spacing:0; color:#3b2a1a; text-transform:none; margin-bottom:6px; }
+    padding:26px 24px; margin:18px 0; box-shadow:0 18px 44px rgba(140,105,55,.10), 0 3px 10px rgba(140,105,55,.06); border-color:#efe4cf; }
+  .card h2{ font-family:Georgia,'Playfair Display',serif; font-size:27px; font-weight:normal; letter-spacing:0; color:#3b2a1a; text-transform:none; margin-bottom:6px; }
   .eyebrow{ font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
   .sub{ color:var(--muted); font-size:15px; margin-bottom:14px; line-height:1.55; }
   .moods{ display:flex; justify-content:space-between; }
@@ -43,16 +43,16 @@
   .mood.sel{ border-color:var(--accent); transform:scale(1.12); background:var(--accent2); }
   textarea, input[type=text], input[type=password], input[type=email]{
     width:100%; border:1px solid var(--line); border-radius:12px; background:var(--soft);
-    color:var(--ink); font-family:inherit; font-size:16px; padding:12px 14px; outline:none; }
+    color:var(--ink); font-family:Georgia,serif; font-size:16px; padding:12px 14px; outline:none; }
   textarea{ min-height:130px; resize:vertical; line-height:1.6;
     background-image: repeating-linear-gradient(transparent, transparent 27px, var(--line) 28px);
     line-height:28px; }
   textarea:focus, input:focus{ border-color:var(--accent); }
-  .grat input{ margin-bottom:10px; }
+  .grat input{ margin-bottom:6px; border:none; border-bottom:1px solid var(--line); border-radius:0; background:transparent; padding:14px 4px 14px 44px; }
   .todo-add{ display:flex; gap:8px; }
   .todo-add input{ flex:1; }
   button.btn{ background:var(--accent); color:#fff; border:none; border-radius:12px;
-    padding:12px 20px; font-family:inherit; font-size:16px; cursor:pointer; }
+    padding:12px 20px; font-family:Georgia,serif; font-size:16px; cursor:pointer; }
   button.btn:active{ opacity:.85; }
   button.ghost{ background:var(--accent2); color:var(--ink); }
   .todo{ display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid var(--line); font-size:16px; }
@@ -68,7 +68,7 @@
   nav{ position:fixed; bottom:0; left:0; right:0; background:var(--card);
     border-top:1px solid var(--line); display:flex; justify-content:space-around;
     padding:10px 4px calc(10px + env(safe-area-inset-bottom)); z-index:10; }
-  nav button{ background:none; border:none; font-family:inherit; color:var(--muted);
+  nav button{ background:none; border:none; font-family:Georgia,serif; color:var(--muted);
     font-size:12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 10px; }
   nav button .ic{ font-size:22px; }
   nav button.on{ color:var(--accent); font-weight:bold; }
@@ -132,7 +132,7 @@
         <span style="color:var(--muted);font-size:13px">A little space for you ✦</span>
       </div>
       <div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px" id="jumpNav"></div>
-      <div class="brand">Echoes of Gratitude</div>
+      
       <h1 id="hello">My Diary</h1>
       <div class="date" id="todayLine"></div><p style="color:var(--muted);margin-top:8px;font-size:16px">Take a breath. There is beauty in the little things.</p>
     </header>
@@ -149,21 +149,21 @@
       </div>
 
       <div class="card">
-        <h2>Quote of the Day 💬</h2>
+        <h2>Quote of the Day</h2>
         <p id="quoteText" style="font-size:18px;font-style:italic;line-height:1.55"></p>
         <p id="quoteBy" style="color:var(--muted);margin-top:8px;font-size:15px"></p>
       </div>
 
       <div class="card">
-        <h2>Today's Top Three 🎯</h2>
+        <h2>Today's Top Three</h2>
         <p style="color:var(--muted);font-size:15px;margin-bottom:12px">Choose three things that matter, and let the rest wait.</p>
         <div id="top3List"></div>
       </div>
 
       <div class="card">
-        <h2>Your Day So Far 🌿</h2>
+        <h2>Your Day So Far</h2>
         <div style="display:flex;align-items:center;gap:16px">
-          <div id="dayPct" style="font-size:34px;color:var(--accent);min-width:86px">0%</div>
+          <div id="dayPct" style="font-family:Georgia,serif;font-size:40px;color:var(--accent);min-width:96px;text-align:right;order:2">0%</div>
           <div style="flex:1">
             <div style="height:16px;background:#efe6d4;border:1px solid var(--line);border-radius:99px;overflow:hidden">
               <div id="dayBar" style="height:100%;width:2%;min-width:10px;background:linear-gradient(90deg,#c9b3ec,var(--accent),var(--sun,#d9a441));border-radius:99px;transition:width .5s"></div>
@@ -171,16 +171,16 @@
             <div id="dayWins" style="color:var(--muted);font-size:15px;margin-top:9px;line-height:1.6"></div>
           </div>
         </div>
-        <h2 style="margin-top:20px">Weekly Progress 📅</h2>
+        <h2 style="margin-top:20px">Weekly Progress</h2>
         <div id="weekRow" style="display:flex;gap:6px"></div>
       </div>
 
       <div class="card">
-        <h2>Reading Progress 📚</h2>
+        <h2>Reading Progress</h2>
         <input type="text" id="bookTitle" placeholder="Book you are reading" onchange="saveReading()" style="margin-bottom:10px">
         <div style="display:flex;gap:10px">
-          <input type="number" id="bookPage" placeholder="Page" min="0" onchange="saveReading()" style="flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px">
-          <input type="number" id="bookTotal" placeholder="Total pages" min="0" onchange="saveReading()" style="flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px">
+          <input type="number" id="bookPage" placeholder="Page" min="0" onchange="saveReading()" style="flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:Georgia,serif;font-size:16px;padding:12px 14px">
+          <input type="number" id="bookTotal" placeholder="Total pages" min="0" onchange="saveReading()" style="flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:Georgia,serif;font-size:16px;padding:12px 14px">
         </div>
         <div style="height:16px;background:#efe6d4;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:14px">
           <div id="bookBar" style="height:100%;width:2%;min-width:10px;background:linear-gradient(90deg,#c9b3ec,var(--accent));border-radius:99px;transition:width .5s"></div>
@@ -189,7 +189,7 @@
       </div>
 
       <div class="card" style="text-align:center">
-        <h2>Wellness Pause 🧘</h2>
+        <h2>Wellness Pause</h2>
         <p style="color:var(--muted);line-height:1.6;margin-bottom:14px">One quiet minute of breath, just for you.</p>
         <div id="breathCircle" style="width:110px;height:110px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f7e3b8,#d9a441);display:flex;align-items:center;justify-content:center;font-size:16px;color:#5b4a1e;box-shadow:0 10px 28px rgba(185,138,68,.35);transition:transform 4s ease-in-out">Ready</div>
         <button class="btn" style="width:100%" onclick="startBreath()">Start a Minute of Breath 🌬️</button>
@@ -214,7 +214,7 @@
       </div>
 
       <div class="card">
-        <div class="eyebrow">A Moment To Keep</div><h2>Photo of the Day 📷 <span style="font-size:13px;color:var(--muted)">Premium</span></h2><p class="sub">A quiet visual reminder to notice the light.</p>
+        <div class="eyebrow">A Moment To Keep</div><h2>Photo of the Day <span style="font-size:13px;color:var(--muted)">Premium</span></h2><p class="sub">A quiet visual reminder to notice the light.</p>
         <div id="photoWrap"></div><input type="text" id="photoCaption" placeholder="The beauty I noticed today..." onchange="saveCaption()" style="margin-bottom:12px">
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="addPhoto(event)">
         <button class="btn ghost" style="width:100%" onclick="pickPhoto()">Add Today's Photo 📷</button>
@@ -239,19 +239,19 @@
       </div>
 
       <div class="card">
-        <h2>A Little Water Break 💧</h2><p class="sub">Keep count of the glasses you've enjoyed today.</p>
+        <h2>A little water break</h2><p class="sub">Keep count of the glasses you've enjoyed today.</p>
         <div id="waterRow" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px"></div>
         <div id="waterLine" style="color:var(--muted);font-size:15px"></div>
       </div>
 
       <div class="card">
-        <h2>Sleep Last Night 🌙</h2>
+        <h2>Sleep Last Night</h2>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <label style="flex:1;min-width:130px;font-size:14px;color:var(--muted)">Went to bed
-            <input type="time" id="bedTime" onchange="saveSleep()" style="width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px">
+            <input type="time" id="bedTime" onchange="saveSleep()" style="width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:Georgia,serif;font-size:16px">
           </label>
           <label style="flex:1;min-width:130px;font-size:14px;color:var(--muted)">Woke up
-            <input type="time" id="wakeTime" onchange="saveSleep()" style="width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px">
+            <input type="time" id="wakeTime" onchange="saveSleep()" style="width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:Georgia,serif;font-size:16px">
           </label>
         </div>
         <div id="sleepLine" style="color:var(--muted);font-size:15px;margin-top:12px"></div>
@@ -338,7 +338,7 @@
         <p style="color:var(--muted);line-height:1.6;margin-bottom:12px">Write a letter today. Choose the date it should open — the app will keep it sealed until then. 💌</p>
         <div id="letterArea">
           <textarea id="letterText" placeholder="Dear future me..."></textarea>
-          <input type="date" id="letterDate" style="width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px;margin:12px 0">
+          <input type="date" id="letterDate" style="width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:Georgia,serif;font-size:16px;padding:12px 14px;margin:12px 0">
           <button class="btn" style="width:100%" onclick="sealLetter()">Seal My Letter 💌</button>
         </div>
         <div id="letterSealed" class="hidden" style="text-align:center;padding:10px 0">
@@ -710,7 +710,7 @@ function renderTop3(){
   const list=top3();
   $('top3List').innerHTML=list.map((x,i)=>
    '<div class="todo '+(x.done?'done':'')+'"><div class="box" onclick="toggleTop3('+i+')">'+(x.done?'✓':'')+'</div>'
-   +'<input type="text" value="'+escapeHtml(x.t)+'" placeholder="Priority '+(i+1)+'" onchange="setTop3('+i+',this.value)" style="flex:1;border:none;background:none;font-family:inherit;font-size:16px;color:inherit;outline:none"></div>').join('')
+   +'<input type="text" value="'+escapeHtml(x.t)+'" placeholder="'+['A gentle first priority...','Something meaningful to do...','One more small step...'][i]+'" onchange="setTop3('+i+',this.value)" style="flex:1;border:none;background:none;font-family:Georgia,serif;font-size:16px;color:inherit;outline:none"></div>').join('')
    +'<div style="color:var(--muted);font-size:14px;margin-top:8px">'+list.filter(x=>x.done&&x.t).length+' of 3 done</div>';
 }
 function setTop3(i,v){ const l=top3(); l[i].t=v.trim(); store.set('top3_'+todayKey,l); renderTop3(); renderDay(); }
@@ -740,9 +740,10 @@ function renderDay(){
   for(let i=6;i>=0;i--){
     const dt=new Date(); dt.setDate(dt.getDate()-i);
     const k=dt.toISOString().slice(0,10), has=!!days[k];
-    html+='<div style="flex:1;text-align:center;padding:10px 0;border-radius:14px;border:1px solid var(--line);background:'
-      +(has?'var(--accent2)':'var(--soft)')+'"><div style="font-size:12px;color:var(--muted)">'+names[dt.getDay()]+'</div>'
-      +'<div style="font-size:18px;margin-top:3px">'+(has?'🌸':'·')+'</div></div>';
+    html+='<div style="flex:1;text-align:center"><div style="font-size:13px;color:var(--muted);margin-bottom:7px">'+names[dt.getDay()]+'</div>'
+      +'<div style="width:42px;height:42px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:'
+      +(has?'#f3e3c2':'#f6efe0')+';color:var(--accent);font-size:16px">'+(has?'✿':'·')+'</div>'
+      +'<div style="font-size:13px;color:var(--muted);margin-top:6px">'+dt.getDate()+'</div></div>';
   }
   $('weekRow').innerHTML=html;
 }
@@ -774,7 +775,7 @@ function startBreath(){
 
 function renderJump(){
   const items=[['Today','page-today'],['Plan','todoInput'],['Reading','bookTitle'],['Wellness','breathCircle'],['Gratitude','g1'],['Journal','diaryText'],['Photo','photoCaption']];
-  $('jumpNav').innerHTML=items.map((x,i)=>'<button onclick="document.getElementById(\''+x[1]+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})" style="flex:none;border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-family:inherit;font-size:15px;cursor:pointer;background:'
+  $('jumpNav').innerHTML=items.map((x,i)=>'<button onclick="document.getElementById(\''+x[1]+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})" style="flex:none;border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-family:Georgia,serif;font-size:15px;cursor:pointer;background:'
     +(i===0?'var(--accent2)':'var(--card)')+';color:var(--ink)">'+x[0]+'</button>').join('');
 }
 function saveCaption(){ const d=store.get('days',{}); d[todayKey]=Object.assign({},d[todayKey]||{},{caption:$('photoCaption').value}); store.set('days',d); }
