@@ -24,17 +24,17 @@
   body{ font-family: -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:linear-gradient(180deg,#f3ecfb 0%,var(--bg) 340px); color:var(--ink);
     min-height:100vh; transition: background .4s, color .4s; }
   .wrap{ max-width:520px; margin:0 auto; padding:20px 16px 110px; }
-  header{ text-align:center; padding:14px 0 6px; }
+  header{ text-align:left; padding:10px 2px 6px; }
   header .brand{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }
-  header h1{ font-family:sans-serif; font-size:36px;line-height:1.2; font-weight:normal; margin-top:4px; color:#3b2a1a; }
-  header .date{ color:var(--muted); font-size:15px; margin-top:2px; font-style:italic; }
-  .affirm{ background:linear-gradient(135deg,#f1e9fb,#fdf3df); border:1px solid var(--line); border-radius:24px;
-    padding:16px 18px; text-align:center; margin:16px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
-  .affirm .small{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
-  .affirm p{ font-family:sans-serif; font-size:21px; font-style:italic; margin-top:6px; line-height:1.45; color:#3b2a1a; }
+  header h1{ font-family:Georgia,'Times New Roman',serif; font-size:31px;line-height:1.25;font-weight:500;text-align:left; font-weight:normal; margin-top:4px; color:#3b2a1a; }
+  header .date{ color:var(--accent); font-size:11px; letter-spacing:2.5px; text-transform:uppercase; font-weight:600; margin-bottom:8px; }
+  .affirm{ background:linear-gradient(135deg,#fdf6e3,#f7ecd9); border:1px solid var(--line); border-radius:24px;
+    padding:24px; text-align:left; margin:16px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
+  .affirm .small{ font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  .affirm p{ font-family:Georgia,serif; font-size:21px;text-align:left; font-style:italic; margin-top:6px; line-height:1.45; color:#3b2a1a; }
   .card{ background:var(--card); border:1px solid var(--line); border-radius:24px;
     padding:26px 24px; margin:18px 0; box-shadow:0 18px 44px rgba(140,105,55,.10), 0 3px 10px rgba(140,105,55,.06); border-color:#efe4cf; }
-  .card h2{ font-family:sans-serif; font-size:27px; font-weight:normal; letter-spacing:0; color:#3b2a1a; text-transform:none; margin-bottom:6px; }
+  .card h2{ font-family:Georgia,'Times New Roman',serif; font-size:25px;font-weight:500; font-weight:normal; letter-spacing:0; color:#3b2a1a; text-transform:none; margin-bottom:6px; }
   .eyebrow{ font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
   .sub{ color:var(--muted); font-size:15px; margin-bottom:14px; line-height:1.55; }
   .moods{ display:flex; justify-content:space-between; }
@@ -43,7 +43,7 @@
   .mood.sel{ border-color:var(--accent); transform:scale(1.12); background:var(--accent2); }
   textarea, input[type=text], input[type=password], input[type=email]{
     width:100%; border:1px solid var(--line); border-radius:12px; background:var(--soft);
-    color:var(--ink); font-family:sans-serif; font-size:16px; padding:12px 14px; outline:none; }
+    color:var(--ink); font-family:sans-serif; font-size:15px; padding:13px 15px; outline:none; }
   textarea{ min-height:130px; resize:vertical; line-height:1.6;
     background-image: repeating-linear-gradient(transparent, transparent 27px, var(--line) 28px);
     line-height:28px; }
@@ -127,8 +127,8 @@
   <!-- MAIN -->
   <div id="main" class="hidden">
     <header>
-      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 8px 24px rgba(120,90,40,.10);margin-bottom:14px">
-        <span style="letter-spacing:1.5px;font-size:11px;color:#3b2a1a;white-space:nowrap">ECHOES OF GRATITUDE</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="display:flex;align-items:center;gap:9px"><img src="logo.png" alt="" style="width:34px;height:34px;object-fit:contain"><span style="letter-spacing:2px;font-size:11px;color:#3b2a1a;white-space:nowrap;font-weight:600">ECHOES OF GRATITUDE</span></span>
         <span style="color:var(--muted);font-size:11px;white-space:nowrap">A little space for you ✦</span>
       </div>
       <div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px" id="jumpNav"></div>
@@ -141,16 +141,16 @@
     <section class="page on" id="page-today">
       <div class="affirm">
         <div class="small">Today's Affirmation</div>
-        <p id="affirmText"></p>
+        <p id="affirmText"></p><p style="color:var(--muted);font-size:14px;margin-top:16px">A gentle thought to carry with you today</p>
       </div>
 
-      <div class="card" style="text-align:center;padding:16px">
-        <div id="streakLine" style="font-size:17px"></div>
+      <div class="card" style="background:#fdeed3;text-align:left;padding:22px 24px">
+        <div id="streakLine" style="font-size:16px"></div>
       </div>
 
       <div class="card">
-        <h2>Quote of the Day</h2>
-        <p id="quoteText" style="font-size:18px;font-style:italic;line-height:1.55"></p>
+        <div class="eyebrow">Quote of the Day</div>
+        <p id="quoteText" style="font-family:Georgia,serif;font-size:20px;font-style:italic;line-height:1.5;color:#3b2a1a"></p>
         <p id="quoteBy" style="color:var(--muted);margin-top:8px;font-size:15px"></p>
       </div>
 
@@ -530,7 +530,7 @@ function openMain(name){
   $('main').classList.remove('hidden');
   $('nav').classList.remove('hidden');
   const hr=new Date().getHours();
-  $('hello').textContent = (hr<12?'Good Morning':hr<17?'Good Afternoon':'Good Evening') + ', ' + name + ' 🌸';
+  $('hello').innerHTML = (hr<12?'Good Morning':hr<17?'Good Afternoon':'Good Evening') + ', <span style="color:var(--accent);font-style:italic;text-decoration:underline;text-underline-offset:5px">' + escapeHtml(name) + '</span>.';
   if(currentUser && $('acctLine')) $('acctLine').textContent = 'Signed in as ' + currentUser.email;
   $('todayLine').textContent = new Date().toLocaleDateString('en-GB',
     { weekday:'long', day:'numeric', month:'long', year:'numeric' });
@@ -775,8 +775,8 @@ function startBreath(){
 
 function renderJump(){
   const items=[['Today','page-today'],['Plan','todoInput'],['Reading','bookTitle'],['Wellness','breathCircle'],['Gratitude','g1'],['Journal','diaryText'],['Photo','photoCaption']];
-  $('jumpNav').innerHTML=items.map((x,i)=>'<button onclick="document.getElementById(\''+x[1]+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})" style="flex:none;border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-family:sans-serif;font-size:15px;cursor:pointer;background:'
-    +(i===0?'var(--accent2)':'var(--card)')+';color:var(--ink)">'+x[0]+'</button>').join('');
+  $('jumpNav').innerHTML=items.map((x,i)=>'<button onclick="document.getElementById(\''+x[1]+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})" style="flex:none;border-radius:99px;padding:8px 16px;font-family:sans-serif;font-size:14px;cursor:pointer;color:var(--ink);'
+    +(i===0?'border:1px solid #d9c9a8;background:#fffdf7':'border:1px solid transparent;background:transparent')+'">'+x[0]+'</button>').join('');
 }
 function saveCaption(){ const d=store.get('days',{}); d[todayKey]=Object.assign({},d[todayKey]||{},{caption:$('photoCaption').value}); store.set('days',d); }
 function loadCaption(){ const d=store.get('days',{})[todayKey]; if(d&&d.caption) $('photoCaption').value=d.caption; }
