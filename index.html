@@ -21,14 +21,14 @@
     --accent:#c2577a; --accent2:#f3d3de; --line:#f0d7df; --soft:#fdf4f7; }
   body.midnight{ --bg:#14161f; --card:#1e2130; --ink:#ece5d3; --muted:#9a937e;
     --accent:#d4af5f; --accent2:#2c3049; --line:#333850; --soft:#232740; }
-  body{ font-family: Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--ink);
+  body{ font-family: Georgia, 'Times New Roman', serif; background:linear-gradient(180deg,#f3ecfb 0%,var(--bg) 340px); color:var(--ink);
     min-height:100vh; transition: background .4s, color .4s; }
   .wrap{ max-width:520px; margin:0 auto; padding:20px 16px 110px; }
   header{ text-align:center; padding:14px 0 6px; }
   header .brand{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }
   header h1{ font-size:30px; font-weight:normal; margin-top:4px; }
   header .date{ color:var(--muted); font-size:15px; margin-top:2px; font-style:italic; }
-  .affirm{ background:linear-gradient(135deg,#fdf6e7,#f7ecd4); border:1px solid var(--line); border-radius:24px;
+  .affirm{ background:linear-gradient(135deg,#f1e9fb,#fdf3df); border:1px solid var(--line); border-radius:24px;
     padding:16px 18px; text-align:center; margin:16px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
   .affirm .small{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
   .affirm p{ font-size:18px; font-style:italic; margin-top:6px; line-height:1.45; }
@@ -159,8 +159,8 @@
         <div style="display:flex;align-items:center;gap:16px">
           <div id="dayPct" style="font-size:34px;color:var(--accent);min-width:86px">0%</div>
           <div style="flex:1">
-            <div style="height:12px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden">
-              <div id="dayBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--teal,#1f9d8f),var(--sun,#f2b53a));transition:width .5s"></div>
+            <div style="height:16px;background:#efe6d4;border:1px solid var(--line);border-radius:99px;overflow:hidden">
+              <div id="dayBar" style="height:100%;width:2%;min-width:10px;background:linear-gradient(90deg,#c9b3ec,var(--accent),var(--sun,#d9a441));border-radius:99px;transition:width .5s"></div>
             </div>
             <div id="dayWins" style="color:var(--muted);font-size:15px;margin-top:9px;line-height:1.6"></div>
           </div>
@@ -173,11 +173,11 @@
         <h2>Reading Progress 📚</h2>
         <input type="text" id="bookTitle" placeholder="Book you are reading" onchange="saveReading()" style="margin-bottom:10px">
         <div style="display:flex;gap:10px">
-          <input type="number" id="bookPage" placeholder="Page" min="0" onchange="saveReading()" style="flex:1;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px">
-          <input type="number" id="bookTotal" placeholder="Total pages" min="0" onchange="saveReading()" style="flex:1;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px">
+          <input type="number" id="bookPage" placeholder="Page" min="0" onchange="saveReading()" style="flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px">
+          <input type="number" id="bookTotal" placeholder="Total pages" min="0" onchange="saveReading()" style="flex:1;min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px">
         </div>
-        <div style="height:12px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:14px">
-          <div id="bookBar" style="height:100%;width:0%;background:var(--accent);transition:width .5s"></div>
+        <div style="height:16px;background:#efe6d4;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:14px">
+          <div id="bookBar" style="height:100%;width:2%;min-width:10px;background:linear-gradient(90deg,#c9b3ec,var(--accent));border-radius:99px;transition:width .5s"></div>
         </div>
         <div id="bookLine" style="color:var(--muted);font-size:15px;margin-top:9px"></div>
       </div>
@@ -189,15 +189,6 @@
         <button class="btn" style="width:100%" onclick="startBreath()">Start a Minute of Breath 🌬️</button>
       </div>
 
-      <div class="card">
-        <h2>Quick Access ✨</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <button class="btn ghost" onclick="document.getElementById('diaryText').scrollIntoView({behavior:'smooth'})">📖 Diary</button>
-          <button class="btn ghost" onclick="document.getElementById('todoInput').scrollIntoView({behavior:'smooth'})">✅ Tasks</button>
-          <button class="btn ghost" onclick="show('history',document.querySelectorAll('nav button')[1])">📄 Past Pages</button>
-          <button class="btn ghost" onclick="show('more',document.querySelectorAll('nav button')[4])">🎯 Goals & Letter</button>
-        </div>
-      </div>
 
       <div class="card">
         <h2>How do you feel today?</h2>
@@ -243,7 +234,7 @@
 
       <div class="card">
         <h2>Water Today 💧</h2>
-        <div id="waterRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div>
+        <div id="waterRow" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px"></div>
         <div id="waterLine" style="color:var(--muted);font-size:15px"></div>
       </div>
 
@@ -627,7 +618,7 @@ function renderWater(){
   const n = todayTracker().water || 0;
   let html='';
   for(let i=1;i<=8;i++){
-    html += '<button onclick="setWater('+i+')" style="flex:1;min-width:34px;padding:12px 0;border-radius:12px;border:1px solid var(--line);font-size:19px;cursor:pointer;background:'
+    html += '<button onclick="setWater('+i+')" style="padding:12px 0;border-radius:12px;border:1px solid var(--line);font-size:19px;cursor:pointer;background:'
       + (i<=n ? 'var(--accent)' : 'var(--soft)') + '">💧</button>';
   }
   $('waterRow').innerHTML = html;
@@ -730,7 +721,9 @@ function renderDay(){
   const wins=dayWins(), done=wins.filter(w=>w[1]).length;
   const pct=Math.round(done/wins.length*100);
   $('dayPct').textContent=pct+'%'; $('dayBar').style.width=pct+'%';
-  $('dayWins').textContent=done+' of '+wins.length+' small wins: '+wins.map(w=>(w[1]?'✓ ':'○ ')+w[0]).join(' · ');
+  const targets={tasks:'todoInput',water:'waterRow',gratitude:'g1',journal:'diaryText','top three':'top3List',reading:'bookTitle'};
+  $('dayWins').innerHTML=done+' of '+wins.length+' small wins — tap one to go there:<br>'
+    +wins.map(w=>'<span onclick="document.getElementById(\''+targets[w[0]]+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})" style="display:inline-block;margin:3px 4px 0 0;padding:5px 11px;border-radius:99px;cursor:pointer;border:1px solid var(--line);background:'+(w[1]?'var(--accent2)':'var(--soft)')+'">'+(w[1]?'✓ ':'○ ')+w[0]+'</span>').join('');
   const days=store.get('days',{});
   const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   let html='';
