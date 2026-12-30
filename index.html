@@ -21,21 +21,22 @@
     --accent:#c2577a; --accent2:#f3d3de; --line:#f0d7df; --soft:#fdf4f7; }
   body.midnight{ --bg:#14161f; --card:#1e2130; --ink:#ece5d3; --muted:#9a937e;
     --accent:#d4af5f; --accent2:#2c3049; --line:#333850; --soft:#232740; }
-  body{ font-family: Georgia, 'Times New Roman', serif; background:linear-gradient(180deg,#f3ecfb 0%,var(--bg) 340px); color:var(--ink);
+  body{ font-family: -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:linear-gradient(180deg,#f3ecfb 0%,var(--bg) 340px); color:var(--ink);
     min-height:100vh; transition: background .4s, color .4s; }
   .wrap{ max-width:520px; margin:0 auto; padding:20px 16px 110px; }
   header{ text-align:center; padding:14px 0 6px; }
   header .brand{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }
-  header h1{ font-size:30px; font-weight:normal; margin-top:4px; }
+  header h1{ font-family:Georgia,'Playfair Display',serif; font-size:34px; font-weight:normal; margin-top:4px; color:#3b2a1a; }
   header .date{ color:var(--muted); font-size:15px; margin-top:2px; font-style:italic; }
   .affirm{ background:linear-gradient(135deg,#f1e9fb,#fdf3df); border:1px solid var(--line); border-radius:24px;
     padding:16px 18px; text-align:center; margin:16px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
   .affirm .small{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
-  .affirm p{ font-size:18px; font-style:italic; margin-top:6px; line-height:1.45; }
+  .affirm p{ font-family:Georgia,serif; font-size:21px; font-style:italic; margin-top:6px; line-height:1.45; color:#3b2a1a; }
   .card{ background:var(--card); border:1px solid var(--line); border-radius:24px;
     padding:18px; margin:14px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
-  .card h2{ font-size:16px; font-weight:normal; letter-spacing:1px; color:var(--accent);
-    text-transform:uppercase; margin-bottom:12px; }
+  .card h2{ font-family:Georgia,'Playfair Display',serif; font-size:23px; font-weight:normal; letter-spacing:0; color:#3b2a1a; text-transform:none; margin-bottom:6px; }
+  .eyebrow{ font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .sub{ color:var(--muted); font-size:15px; margin-bottom:14px; line-height:1.55; }
   .moods{ display:flex; justify-content:space-between; }
   .mood{ font-size:30px; background:var(--soft); border:2px solid transparent; border-radius:50%;
     width:56px; height:56px; cursor:pointer; transition:.2s; }
@@ -126,9 +127,14 @@
   <!-- MAIN -->
   <div id="main" class="hidden">
     <header>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 8px 24px rgba(120,90,40,.10);margin-bottom:14px">
+        <span style="letter-spacing:2.5px;font-size:13px;color:#3b2a1a">ECHOES OF GRATITUDE</span>
+        <span style="color:var(--muted);font-size:13px">A little space for you ✦</span>
+      </div>
+      <div style="display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px" id="jumpNav"></div>
       <div class="brand">Echoes of Gratitude</div>
       <h1 id="hello">My Diary</h1>
-      <div class="date" id="todayLine"></div>
+      <div class="date" id="todayLine"></div><p style="color:var(--muted);margin-top:8px;font-size:16px">Take a breath. There is beauty in the little things.</p>
     </header>
 
     <!-- TODAY -->
@@ -191,25 +197,25 @@
 
 
       <div class="card">
-        <h2>How do you feel today?</h2>
+        <h2>How are you feeling?</h2><p class="sub">Every feeling is welcome here.</p>
         <div class="moods" id="moods"></div>
       </div>
 
       <div class="card grat">
-        <h2>Three things I'm grateful for</h2>
+        <div class="eyebrow">Pause &amp; Appreciate</div><h2>Three Things I'm Grateful For</h2><p class="sub">They can be wonderfully ordinary.</p>
         <input type="text" id="g1" placeholder="1. I am grateful for...">
         <input type="text" id="g2" placeholder="2. I am grateful for...">
         <input type="text" id="g3" placeholder="3. I am grateful for..." style="margin-bottom:0">
       </div>
 
       <div class="card">
-        <h2>Dear Diary</h2>
+        <div class="eyebrow">A Page Just For You</div><h2>Dear Diary</h2><p class="sub">Write freely. There is no perfect way to begin.</p>
         <textarea id="diaryText" placeholder="Write about your day..."></textarea>
       </div>
 
       <div class="card">
-        <h2>Photo of the Day 📷 <span style="font-size:13px;color:var(--muted)">Premium</span></h2>
-        <div id="photoWrap"></div>
+        <div class="eyebrow">A Moment To Keep</div><h2>Photo of the Day 📷 <span style="font-size:13px;color:var(--muted)">Premium</span></h2><p class="sub">A quiet visual reminder to notice the light.</p>
+        <div id="photoWrap"></div><input type="text" id="photoCaption" placeholder="The beauty I noticed today..." onchange="saveCaption()" style="margin-bottom:12px">
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="addPhoto(event)">
         <button class="btn ghost" style="width:100%" onclick="pickPhoto()">Add Today's Photo 📷</button>
       </div>
@@ -233,7 +239,7 @@
       </div>
 
       <div class="card">
-        <h2>Water Today 💧</h2>
+        <h2>A Little Water Break 💧</h2><p class="sub">Keep count of the glasses you've enjoyed today.</p>
         <div id="waterRow" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px"></div>
         <div id="waterLine" style="color:var(--muted);font-size:15px"></div>
       </div>
@@ -255,6 +261,7 @@
         <button class="btn" onclick="saveToday()">Save Today's Page 💛</button>
         <div class="saved-msg" id="savedMsg"></div>
       </div>
+      <p style="text-align:center;color:var(--muted);font-style:italic;margin:22px 0 6px">✿ Echoes of Gratitude · A softer way to meet each day.</p>
     </section>
 
     <!-- HISTORY -->
@@ -400,7 +407,9 @@ const AFFIRMATIONS = [
   "My heart is full of gratitude, and life gives me more to be grateful for.",
   "I rise with gratitude and shine with purpose. ☀️"
 ];
-const MOODS = ['😞','😐','🙂','😊','🤩'];
+const MOODS = ['🥺','😔','😌','🙂','😊'];
+const MOOD_LABELS = ['Tender','Low','Okay','Good','Radiant'];
+const MOOD_BG = ['#fbe4ec','#e3e8fb','#e6f4ea','#fff3d6','#ffe9c9'];
 let mood = '';
 const todayKey = new Date().toISOString().slice(0,10);
 
@@ -527,7 +536,7 @@ function openMain(name){
     { weekday:'long', day:'numeric', month:'long', year:'numeric' });
   const dayNum = Math.floor(Date.now()/86400000);
   $('affirmText').textContent = AFFIRMATIONS[dayNum % AFFIRMATIONS.length];
-  buildMoods(); loadToday(); renderWater(); renderSleep(); renderStreak(); renderMoodChart(); renderQuote(); renderTop3(); renderReading(); renderDay(); renderHistory(); renderNotes(); refreshLock(); renderHabits(); loadFavs(); renderGoals(); renderLetter();
+  buildMoods(); loadToday(); renderWater(); renderSleep(); renderStreak(); renderMoodChart(); renderQuote(); renderTop3(); renderReading(); renderDay(); renderJump(); loadCaption(); renderHistory(); renderNotes(); refreshLock(); renderHabits(); loadFavs(); renderGoals(); renderLetter();
 }
 function show(p, btn){
   if((p==='secret' || p==='more') && !isPremium){ showUpsell(); return; }
@@ -539,8 +548,9 @@ function show(p, btn){
   if(p==='history'){ renderHistory(); renderMoodChart(); }
 }
 function buildMoods(){
-  $('moods').innerHTML = MOODS.map(m =>
-    `<button class="mood" data-m="${m}" onclick="pickMood('${m}')">${m}</button>`).join('');
+  $('moods').innerHTML = MOODS.map((m,i) =>
+    `<button class="mood" data-m="${m}" onclick="pickMood('${m}')" style="background:${MOOD_BG[i]};width:auto;height:auto;border-radius:99px;padding:10px 12px;font-size:15px">${m} ${MOOD_LABELS[i]}</button>`).join('');
+  $('moods').style.flexWrap='wrap'; $('moods').style.gap='8px'; $('moods').style.justifyContent='center';
 }
 function pickMood(m){
   mood = m;
@@ -761,6 +771,14 @@ function startBreath(){
   };
   cycle();
 }
+
+function renderJump(){
+  const items=[['Today','page-today'],['Plan','todoInput'],['Reading','bookTitle'],['Wellness','breathCircle'],['Gratitude','g1'],['Journal','diaryText'],['Photo','photoCaption']];
+  $('jumpNav').innerHTML=items.map((x,i)=>'<button onclick="document.getElementById(\''+x[1]+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})" style="flex:none;border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-family:inherit;font-size:15px;cursor:pointer;background:'
+    +(i===0?'var(--accent2)':'var(--card)')+';color:var(--ink)">'+x[0]+'</button>').join('');
+}
+function saveCaption(){ const d=store.get('days',{}); d[todayKey]=Object.assign({},d[todayKey]||{},{caption:$('photoCaption').value}); store.set('days',d); }
+function loadCaption(){ const d=store.get('days',{})[todayKey]; if(d&&d.caption) $('photoCaption').value=d.caption; }
 function saveToday(){
   const days = store.get('days', {});
   days[todayKey] = {
