@@ -11,9 +11,9 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root{
-    --bg:#faf3e7; --card:#ffffff; --ink:#3d3350; --muted:#8d84a3;
-    --accent:#7c5cbf; --accent2:#ece4fa; --line:#eee3d2; --soft:#fdf8ef;
-    --teal:#1f9d8f; --sun:#f2b53a;
+    --bg:#f5efe4; --card:#fffdf7; --ink:#4a3f30; --muted:#9a8a74;
+    --accent:#b98a44; --accent2:#e8dcc3; --line:#e6dcc8; --soft:#faf5ea;
+    --teal:#b98a44; --sun:#d9a441;
   }
   body.teal{ --bg:#e9f2ef; --card:#ffffff; --ink:#173f3a; --muted:#6f8f8a;
     --accent:#0f766e; --accent2:#cfe6e0; --line:#d3e4df; --soft:#f2f8f6; }
@@ -28,12 +28,12 @@
   header .brand{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }
   header h1{ font-size:30px; font-weight:normal; margin-top:4px; }
   header .date{ color:var(--muted); font-size:15px; margin-top:2px; font-style:italic; }
-  .affirm{ background:linear-gradient(135deg,#f3ecff,#fff6e0); border:1px solid var(--line); border-radius:24px;
-    padding:16px 18px; text-align:center; margin:16px 0; box-shadow:0 4px 18px rgba(0,0,0,.05); }
+  .affirm{ background:linear-gradient(135deg,#fdf6e7,#f7ecd4); border:1px solid var(--line); border-radius:24px;
+    padding:16px 18px; text-align:center; margin:16px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
   .affirm .small{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
   .affirm p{ font-size:18px; font-style:italic; margin-top:6px; line-height:1.45; }
   .card{ background:var(--card); border:1px solid var(--line); border-radius:24px;
-    padding:18px; margin:14px 0; box-shadow:0 4px 18px rgba(0,0,0,.05); }
+    padding:18px; margin:14px 0; box-shadow:0 10px 30px rgba(120,90,40,.13), 0 2px 8px rgba(120,90,40,.08); }
   .card h2{ font-size:16px; font-weight:normal; letter-spacing:1px; color:var(--accent);
     text-transform:uppercase; margin-bottom:12px; }
   .moods{ display:flex; justify-content:space-between; }
@@ -185,7 +185,7 @@
       <div class="card" style="text-align:center">
         <h2>Wellness Pause 🧘</h2>
         <p style="color:var(--muted);line-height:1.6;margin-bottom:14px">One quiet minute of breath, just for you.</p>
-        <div id="breathCircle" style="width:110px;height:110px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9b8,#f2b53a);display:flex;align-items:center;justify-content:center;font-size:16px;color:#5b4a1e;transition:transform 4s ease-in-out">Ready</div>
+        <div id="breathCircle" style="width:110px;height:110px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f7e3b8,#d9a441);display:flex;align-items:center;justify-content:center;font-size:16px;color:#5b4a1e;box-shadow:0 10px 28px rgba(185,138,68,.35);transition:transform 4s ease-in-out">Ready</div>
         <button class="btn" style="width:100%" onclick="startBreath()">Start a Minute of Breath 🌬️</button>
       </div>
 
