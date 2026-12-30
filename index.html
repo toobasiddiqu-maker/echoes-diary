@@ -73,6 +73,15 @@
   nav button .ic{ font-size:22px; }
   nav button.on{ color:var(--accent); font-weight:bold; }
   .page{ display:none; } .page.on{ display:block; }
+  @media (min-width:900px){
+    .wrap{ max-width:1120px; padding:28px 32px 120px; }
+    #page-today{ display:none; }
+    #page-today.on{ display:grid; grid-template-columns:1fr 1fr; gap:4px 22px; align-items:start; }
+    #page-today > header{ grid-column:1 / -1; }
+    #page-today > .affirm{ grid-column:1 / -1; }
+    nav{ max-width:640px; left:50%; transform:translateX(-50%); border-radius:22px 22px 0 0; border-left:1px solid var(--line); border-right:1px solid var(--line); }
+  }
+
   .entry{ background:var(--card); border:1px solid var(--line); border-radius:16px;
     padding:14px 16px; margin:10px 0; cursor:pointer; }
   .entry .d{ color:var(--accent); font-size:14px; letter-spacing:1px; }
