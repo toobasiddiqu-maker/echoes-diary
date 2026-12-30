@@ -11,8 +11,9 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root{
-    --bg:#f5efe4; --card:#fffdf7; --ink:#4a3f30; --muted:#9a8a74;
-    --accent:#b98a44; --accent2:#e8dcc3; --line:#e6dcc8; --soft:#faf5ea;
+    --bg:#faf3e7; --card:#ffffff; --ink:#3d3350; --muted:#8d84a3;
+    --accent:#7c5cbf; --accent2:#ece4fa; --line:#eee3d2; --soft:#fdf8ef;
+    --teal:#1f9d8f; --sun:#f2b53a;
   }
   body.teal{ --bg:#e9f2ef; --card:#ffffff; --ink:#173f3a; --muted:#6f8f8a;
     --accent:#0f766e; --accent2:#cfe6e0; --line:#d3e4df; --soft:#f2f8f6; }
@@ -27,11 +28,11 @@
   header .brand{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); }
   header h1{ font-size:30px; font-weight:normal; margin-top:4px; }
   header .date{ color:var(--muted); font-size:15px; margin-top:2px; font-style:italic; }
-  .affirm{ background:var(--card); border:1px solid var(--line); border-radius:18px;
+  .affirm{ background:linear-gradient(135deg,#f3ecff,#fff6e0); border:1px solid var(--line); border-radius:24px;
     padding:16px 18px; text-align:center; margin:16px 0; box-shadow:0 4px 18px rgba(0,0,0,.05); }
   .affirm .small{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); }
   .affirm p{ font-size:18px; font-style:italic; margin-top:6px; line-height:1.45; }
-  .card{ background:var(--card); border:1px solid var(--line); border-radius:18px;
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:24px;
     padding:18px; margin:14px 0; box-shadow:0 4px 18px rgba(0,0,0,.05); }
   .card h2{ font-size:16px; font-weight:normal; letter-spacing:1px; color:var(--accent);
     text-transform:uppercase; margin-bottom:12px; }
@@ -139,6 +140,63 @@
 
       <div class="card" style="text-align:center;padding:16px">
         <div id="streakLine" style="font-size:17px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Quote of the Day 💬</h2>
+        <p id="quoteText" style="font-size:18px;font-style:italic;line-height:1.55"></p>
+        <p id="quoteBy" style="color:var(--muted);margin-top:8px;font-size:15px"></p>
+      </div>
+
+      <div class="card">
+        <h2>Today's Top Three 🎯</h2>
+        <p style="color:var(--muted);font-size:15px;margin-bottom:12px">Choose three things that matter, and let the rest wait.</p>
+        <div id="top3List"></div>
+      </div>
+
+      <div class="card">
+        <h2>Your Day So Far 🌿</h2>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div id="dayPct" style="font-size:34px;color:var(--accent);min-width:86px">0%</div>
+          <div style="flex:1">
+            <div style="height:12px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden">
+              <div id="dayBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--teal,#1f9d8f),var(--sun,#f2b53a));transition:width .5s"></div>
+            </div>
+            <div id="dayWins" style="color:var(--muted);font-size:15px;margin-top:9px;line-height:1.6"></div>
+          </div>
+        </div>
+        <h2 style="margin-top:20px">Weekly Progress 📅</h2>
+        <div id="weekRow" style="display:flex;gap:6px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Reading Progress 📚</h2>
+        <input type="text" id="bookTitle" placeholder="Book you are reading" onchange="saveReading()" style="margin-bottom:10px">
+        <div style="display:flex;gap:10px">
+          <input type="number" id="bookPage" placeholder="Page" min="0" onchange="saveReading()" style="flex:1;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px">
+          <input type="number" id="bookTotal" placeholder="Total pages" min="0" onchange="saveReading()" style="flex:1;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:16px;padding:12px 14px">
+        </div>
+        <div style="height:12px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:14px">
+          <div id="bookBar" style="height:100%;width:0%;background:var(--accent);transition:width .5s"></div>
+        </div>
+        <div id="bookLine" style="color:var(--muted);font-size:15px;margin-top:9px"></div>
+      </div>
+
+      <div class="card" style="text-align:center">
+        <h2>Wellness Pause 🧘</h2>
+        <p style="color:var(--muted);line-height:1.6;margin-bottom:14px">One quiet minute of breath, just for you.</p>
+        <div id="breathCircle" style="width:110px;height:110px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9b8,#f2b53a);display:flex;align-items:center;justify-content:center;font-size:16px;color:#5b4a1e;transition:transform 4s ease-in-out">Ready</div>
+        <button class="btn" style="width:100%" onclick="startBreath()">Start a Minute of Breath 🌬️</button>
+      </div>
+
+      <div class="card">
+        <h2>Quick Access ✨</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <button class="btn ghost" onclick="document.getElementById('diaryText').scrollIntoView({behavior:'smooth'})">📖 Diary</button>
+          <button class="btn ghost" onclick="document.getElementById('todoInput').scrollIntoView({behavior:'smooth'})">✅ Tasks</button>
+          <button class="btn ghost" onclick="show('history',document.querySelectorAll('nav button')[1])">📄 Past Pages</button>
+          <button class="btn ghost" onclick="show('more',document.querySelectorAll('nav button')[4])">🎯 Goals & Letter</button>
+        </div>
       </div>
 
       <div class="card">
@@ -471,13 +529,14 @@ function startApp(){
 function openMain(name){
   $('main').classList.remove('hidden');
   $('nav').classList.remove('hidden');
-  $('hello').textContent = name + "'s Diary";
+  const hr=new Date().getHours();
+  $('hello').textContent = (hr<12?'Good Morning':hr<17?'Good Afternoon':'Good Evening') + ', ' + name + ' 🌸';
   if(currentUser && $('acctLine')) $('acctLine').textContent = 'Signed in as ' + currentUser.email;
   $('todayLine').textContent = new Date().toLocaleDateString('en-GB',
     { weekday:'long', day:'numeric', month:'long', year:'numeric' });
   const dayNum = Math.floor(Date.now()/86400000);
   $('affirmText').textContent = AFFIRMATIONS[dayNum % AFFIRMATIONS.length];
-  buildMoods(); loadToday(); renderWater(); renderSleep(); renderStreak(); renderMoodChart(); renderHistory(); renderNotes(); refreshLock(); renderHabits(); loadFavs(); renderGoals(); renderLetter();
+  buildMoods(); loadToday(); renderWater(); renderSleep(); renderStreak(); renderMoodChart(); renderQuote(); renderTop3(); renderReading(); renderDay(); renderHistory(); renderNotes(); refreshLock(); renderHabits(); loadFavs(); renderGoals(); renderLetter();
 }
 function show(p, btn){
   if((p==='secret' || p==='more') && !isPremium){ showUpsell(); return; }
@@ -579,7 +638,7 @@ function renderWater(){
 function setWater(i){
   const n = todayTracker().water || 0;
   setTracker({ water: (i===n ? i-1 : i) });
-  renderWater();
+  renderWater(); renderDay();
 }
 function sleepHours(bed, wake){
   if(!bed || !wake) return null;
@@ -630,6 +689,84 @@ function renderMoodChart(){
   $('moodChart').innerHTML='<div style="display:flex;gap:3px;align-items:flex-end">'+bars+'</div>'
     +'<div style="display:flex;gap:3px;margin-top:5px">'+labels+'</div>'
     +'<p style="color:var(--muted);font-size:14px;margin-top:10px">Each bar is one day. Taller means a brighter mood. 🌿</p>';
+}
+
+const QUOTES=[
+ ['The best time to plant a tree was twenty years ago. The second best time is now.','Proverb'],
+ ['What you do every day matters more than what you do once in a while.','Gretchen Rubin'],
+ ['Gratitude turns what we have into enough.','Aesop'],
+ ['Small deeds done are better than great deeds planned.','Peter Marshall'],
+ ['Happiness is not something ready made. It comes from your own actions.','Dalai Lama'],
+ ['Wherever you go, go with all your heart.','Confucius'],
+ ['It always seems impossible until it is done.','Nelson Mandela']
+];
+function renderQuote(){
+  const q=QUOTES[Math.floor(Date.now()/86400000)%QUOTES.length];
+  $('quoteText').textContent='“'+q[0]+'”'; $('quoteBy').textContent='— '+q[1];
+}
+function top3(){ return store.get('top3_'+todayKey,[{t:'',done:false},{t:'',done:false},{t:'',done:false}]); }
+function renderTop3(){
+  const list=top3();
+  $('top3List').innerHTML=list.map((x,i)=>
+   '<div class="todo '+(x.done?'done':'')+'"><div class="box" onclick="toggleTop3('+i+')">'+(x.done?'✓':'')+'</div>'
+   +'<input type="text" value="'+escapeHtml(x.t)+'" placeholder="Priority '+(i+1)+'" onchange="setTop3('+i+',this.value)" style="flex:1;border:none;background:none;font-family:inherit;font-size:16px;color:inherit;outline:none"></div>').join('')
+   +'<div style="color:var(--muted);font-size:14px;margin-top:8px">'+list.filter(x=>x.done&&x.t).length+' of 3 done</div>';
+}
+function setTop3(i,v){ const l=top3(); l[i].t=v.trim(); store.set('top3_'+todayKey,l); renderTop3(); renderDay(); }
+function toggleTop3(i){ const l=top3(); if(!l[i].t) return; l[i].done=!l[i].done; store.set('top3_'+todayKey,l); renderTop3(); renderDay(); }
+function dayWins(){
+  const days=store.get('days',{}), d=days[todayKey]||{};
+  const todos=store.get('todos_'+todayKey,[]);
+  return [
+   ['tasks', todos.length>0 && todos.every(t=>t.done)],
+   ['water', (todayTracker().water||0)>=8],
+   ['gratitude', (d.g||[]).filter(Boolean).length>=3 || [$('g1').value,$('g2').value,$('g3').value].filter(Boolean).length>=3],
+   ['journal', !!(d.text||$('diaryText').value.trim())],
+   ['top three', top3().filter(x=>x.t).length>0 && top3().filter(x=>x.t).every(x=>x.done)],
+   ['reading', !!store.get('reading',{}).title]
+  ];
+}
+function renderDay(){
+  const wins=dayWins(), done=wins.filter(w=>w[1]).length;
+  const pct=Math.round(done/wins.length*100);
+  $('dayPct').textContent=pct+'%'; $('dayBar').style.width=pct+'%';
+  $('dayWins').textContent=done+' of '+wins.length+' small wins: '+wins.map(w=>(w[1]?'✓ ':'○ ')+w[0]).join(' · ');
+  const days=store.get('days',{});
+  const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let html='';
+  for(let i=6;i>=0;i--){
+    const dt=new Date(); dt.setDate(dt.getDate()-i);
+    const k=dt.toISOString().slice(0,10), has=!!days[k];
+    html+='<div style="flex:1;text-align:center;padding:10px 0;border-radius:14px;border:1px solid var(--line);background:'
+      +(has?'var(--accent2)':'var(--soft)')+'"><div style="font-size:12px;color:var(--muted)">'+names[dt.getDay()]+'</div>'
+      +'<div style="font-size:18px;margin-top:3px">'+(has?'🌸':'·')+'</div></div>';
+  }
+  $('weekRow').innerHTML=html;
+}
+function renderReading(){
+  const r=store.get('reading',{});
+  if(r.title) $('bookTitle').value=r.title;
+  if(r.page) $('bookPage').value=r.page;
+  if(r.total) $('bookTotal').value=r.total;
+  const pct=(r.total>0)?Math.min(100,Math.round((r.page||0)/r.total*100)):0;
+  $('bookBar').style.width=pct+'%';
+  $('bookLine').textContent=r.title? (pct+'% — page '+(r.page||0)+' of '+(r.total||'?')+'. A little progress every day.')
+    : 'Add the book you are reading and watch your progress grow.';
+}
+function saveReading(){
+  store.set('reading',{title:$('bookTitle').value.trim(),page:+$('bookPage').value||0,total:+$('bookTotal').value||0});
+  renderReading(); renderDay();
+}
+let breathing=false;
+function startBreath(){
+  if(breathing) return; breathing=true;
+  const c=$('breathCircle'); let n=0;
+  const cycle=()=>{
+    if(n>=6){ c.textContent='Well done 🌿'; c.style.transform='scale(1)'; breathing=false; return; }
+    c.textContent='Breathe in…'; c.style.transform='scale(1.35)';
+    setTimeout(()=>{ c.textContent='Breathe out…'; c.style.transform='scale(1)'; n++; setTimeout(cycle,4000); },4000);
+  };
+  cycle();
 }
 function saveToday(){
   const days = store.get('days', {});
