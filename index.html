@@ -74,11 +74,9 @@
   nav button.on{ color:var(--accent); font-weight:bold; }
   .page{ display:none; } .page.on{ display:block; }
   @media (min-width:900px){
-    .wrap{ max-width:1120px; padding:28px 32px 120px; }
-    #page-today{ display:none; }
-    #page-today.on{ display:grid; grid-template-columns:1fr 1fr; gap:4px 22px; align-items:start; }
-    #page-today > header{ grid-column:1 / -1; }
-    #page-today > .affirm{ grid-column:1 / -1; }
+    .wrap{ max-width:760px; padding:36px 32px 120px; }
+    header h1{ font-size:38px; }
+    .card{ padding:30px 32px; }
     nav{ max-width:640px; left:50%; transform:translateX(-50%); border-radius:22px 22px 0 0; border-left:1px solid var(--line); border-right:1px solid var(--line); }
   }
 
