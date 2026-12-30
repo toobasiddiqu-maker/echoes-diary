@@ -161,18 +161,18 @@
       </div>
 
       <div class="card">
-        <h2>Your Day So Far</h2>
-        <div style="display:flex;align-items:center;gap:16px">
-          <div id="dayPct" style="font-family:sans-serif;font-size:40px;color:var(--accent);min-width:96px;text-align:right;order:2">0%</div>
-          <div style="flex:1">
-            <div style="height:16px;background:#efe6d4;border:1px solid var(--line);border-radius:99px;overflow:hidden">
-              <div id="dayBar" style="height:100%;width:2%;min-width:10px;background:linear-gradient(90deg,#c9b3ec,var(--accent),var(--sun,#d9a441));border-radius:99px;transition:width .5s"></div>
-            </div>
-            <div id="dayWins" style="color:var(--muted);font-size:15px;margin-top:9px;line-height:1.6"></div>
-          </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <h2 style="margin:0">Your Day So Far</h2>
+          <div id="dayPct" style="font-family:Georgia,serif;font-size:26px;color:var(--accent)">0%</div>
         </div>
-        <h2 style="margin-top:20px">Weekly Progress</h2>
-        <div id="weekRow" style="display:flex;gap:6px"></div>
+        <p class="sub" style="margin:4px 0 12px">Small moments add up.</p>
+        <div style="height:8px;background:#efe6d4;border-radius:99px;overflow:hidden">
+          <div id="dayBar" style="height:100%;width:2%;min-width:8px;background:linear-gradient(90deg,#c9b3ec,var(--accent));border-radius:99px;transition:width .5s"></div>
+        </div>
+        <div id="dayWins" style="color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6"></div>
+        <h2 style="margin-top:22px">Weekly Progress</h2>
+        <p class="sub" style="margin:4px 0 12px">A flower for every page you've written.</p>
+        <div id="weekRow" style="display:flex;gap:4px"></div>
       </div>
 
       <div class="card">
@@ -732,18 +732,18 @@ function renderDay(){
   const pct=Math.round(done/wins.length*100);
   $('dayPct').textContent=pct+'%'; $('dayBar').style.width=pct+'%';
   const targets={tasks:'todoInput',water:'waterRow',gratitude:'g1',journal:'diaryText','top three':'top3List',reading:'bookTitle'};
-  $('dayWins').innerHTML=done+' of '+wins.length+' small wins — tap one to go there:<br>'
-    +wins.map(w=>'<span onclick="document.getElementById(\''+targets[w[0]]+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})" style="display:inline-block;margin:3px 4px 0 0;padding:5px 11px;border-radius:99px;cursor:pointer;border:1px solid var(--line);background:'+(w[1]?'var(--accent2)':'var(--soft)')+'">'+(w[1]?'✓ ':'○ ')+w[0]+'</span>').join('');
+  $('dayWins').innerHTML=done+' of '+wins.length+' small wins<br>'
+    +wins.map(w=>'<span onclick="document.getElementById(\''+targets[w[0]]+'\').scrollIntoView({behavior:\'smooth\',block:\'center\'})" style="display:inline-block;margin:3px 4px 0 0;padding:4px 9px;border-radius:99px;font-size:12.5px;cursor:pointer;border:1px solid var(--line);background:'+(w[1]?'var(--accent2)':'var(--soft)')+'">'+(w[1]?'✓ ':'○ ')+w[0]+'</span>').join('');
   const days=store.get('days',{});
   const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   let html='';
   for(let i=6;i>=0;i--){
     const dt=new Date(); dt.setDate(dt.getDate()-i);
     const k=dt.toISOString().slice(0,10), has=!!days[k];
-    html+='<div style="flex:1;text-align:center"><div style="font-size:13px;color:var(--muted);margin-bottom:7px">'+names[dt.getDay()]+'</div>'
-      +'<div style="width:42px;height:42px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:'
+    html+='<div style="flex:1;text-align:center"><div style="font-size:11.5px;color:var(--muted);margin-bottom:5px">'+names[dt.getDay()]+'</div>'
+      +'<div style="width:34px;height:34px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:'
       +(has?'#f3e3c2':'#f6efe0')+';color:var(--accent);font-size:16px">'+(has?'✿':'·')+'</div>'
-      +'<div style="font-size:13px;color:var(--muted);margin-top:6px">'+dt.getDate()+'</div></div>';
+      +'<div style="font-size:11.5px;color:var(--muted);margin-top:4px">'+dt.getDate()+'</div></div>';
   }
   $('weekRow').innerHTML=html;
 }
